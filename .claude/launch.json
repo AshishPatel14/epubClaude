@@ -1,0 +1,31 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "Build (Maven)",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "mvn clean package -DskipTests"],
+      "port": null
+    },
+    {
+      "name": "Run App (JAR)",
+      "runtimeExecutable": "java",
+      "runtimeArgs": [
+        "-Xmx4g",
+        "-Xms256m",
+        "-XX:+UseG1GC",
+        "-Dawt.useSystemAAFontSettings=on",
+        "-Dswing.aatext=true",
+        "-jar",
+        "target/universal-ebook-conversion-suite-1.0.0.jar"
+      ],
+      "port": null
+    },
+    {
+      "name": "Run Tests (Maven)",
+      "runtimeExecutable": "mvn",
+      "runtimeArgs": ["test"],
+      "port": null
+    }
+  ]
+}
